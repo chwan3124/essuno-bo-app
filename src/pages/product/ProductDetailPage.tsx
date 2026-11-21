@@ -1,11 +1,10 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import MainLayout from '../../components/layout/MainLayout'
-import useProductImage from '../../hooks/product/useProductImage'
+import useProductImage, { type ProductImage } from '../../hooks/product/useProductImage'
 import ProductImageSection from './components/ProductImageSection'
 import ProductBasicInfoSection from './components/ProductBasicInfoSection'
 import ProductOptionSection from './components/ProductOptionSection'
 import useProductOption from '../../hooks/product/useProductOption'
-import useProductForm from '../../hooks/product/useProductForm'
 import useProductDetail from '../../hooks/product/useProductDetail'
 import { useEffect } from 'react'
 
@@ -20,6 +19,8 @@ const ProductDetailPage = () => {
     isLoading,
     isError,
     updateMutation,
+    form,
+    setForm
   } = useProductDetail(productId)
 
   const{
@@ -35,18 +36,14 @@ const ProductDetailPage = () => {
 
   const {
     images,
+    setImages,
     mainImageIndex,
     setMainImageIndex,
     fileInputRef,
     handleImageChange,
     handleImageDelete
-  } = useProductImage();
+  } = useProductImage(product?.images);
 
-  
-  const {
-    form,
-    setForm
-  } = useProductForm(product);
 
   useEffect(() => {
     if (product) {
@@ -145,7 +142,8 @@ const ProductDetailPage = () => {
                   price: form.price,
                   stock: form.stock,
                   status: form.status,
-                  options: options
+                  options: options,
+                  images: images
               })}
               disabled={updateMutation.isPending}
               className="rounded-xl bg-[#191f28] px-6 py-3 text-sm font-semibold text-white hover:bg-[#333d4b] cursor-pointer"

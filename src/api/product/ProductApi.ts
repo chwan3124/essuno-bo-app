@@ -1,3 +1,4 @@
+import type { ProductImage } from "../../hooks/product/useProductImage";
 import ApiClient from "../../util/ApiClient"
 
 export interface ProductItem{
@@ -8,7 +9,8 @@ export interface ProductItem{
     price: number,
     stock: number,
     status: string,
-    options: ProductOptionItem[]
+    options: ProductOptionItem[],
+    images: ProductImage[]
     createdAt: string,
 }
 
@@ -50,7 +52,8 @@ export interface UpdateProductRequest {
   price: number
   stock: number
   status: string
-  options: ProductOptionItem[]
+  options: ProductOptionItem[],
+  images: ProductImage[]
 }
 
 export const updateProduct = async (
@@ -58,7 +61,7 @@ export const updateProduct = async (
   data: UpdateProductRequest
 ) => {
   const response = await ApiClient.patch(`/api/product/${id}`, data)
-  return response.data
+  return response.data.data
 }
 
 

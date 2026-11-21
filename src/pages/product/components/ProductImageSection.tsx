@@ -1,5 +1,7 @@
+import type { ProductImage } from "../../../hooks/product/useProductImage";
+
 interface Prop {
-    images : File[];
+    images : ProductImage[];
     mainImageIndex : number;
     setMainImageIndex: (index: number) => void;
     fileInputRef : React.RefObject<HTMLInputElement | null>;
@@ -15,6 +17,12 @@ const ProductImageSection = ({
     handleImageChange,
     handleImageDelete
 }: Prop) => {
+  // 기존 이미지와 신규 이미지의 미리보기 URL 구분
+  const getImageUrl = (image: ProductImage) => {
+    return image.type === 'existing'
+      ? image.url
+      : image.previewUrl
+  }
 
     return (
         <>
@@ -33,7 +41,7 @@ const ProductImageSection = ({
             <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#f2f4f6]">
               {images.length > 0 ? (
                 <img
-                  src={URL.createObjectURL(images[mainImageIndex])}
+                  src={getImageUrl(images[mainImageIndex])}
                   alt="메인 상품 이미지"
                   className="h-full w-full object-contain"
                 />
@@ -63,7 +71,7 @@ const ProductImageSection = ({
                   }`}
                 >
                   <img
-                    src={URL.createObjectURL(image)}
+                    src={getImageUrl(image)}
                     alt={`상품 이미지 ${index + 1}`}
                     className="h-full w-full object-cover"
                   />
