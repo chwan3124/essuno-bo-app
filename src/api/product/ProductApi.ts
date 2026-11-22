@@ -60,7 +60,37 @@ export const updateProduct = async (
   id: number,
   data: UpdateProductRequest
 ) => {
-  const response = await ApiClient.patch(`/api/product/${id}`, data)
+	const formData = new FormData()
+
+
+
+	const { images, ...productData} = data;
+
+  // 기존 이미지 중 유지할 이미지 ID
+  const existingImageIds = images
+    .filter(image => image.type === 'existing')
+    .map(image => image.id)
+
+  formData.append(
+    'product',
+    new Blob(
+      [
+        JSON.stringify({
+          ...productData,
+          existingImageIds,
+        }),
+      ],
+      { type: 'application/json' }
+    )
+  )
+
+	images.forEach(image => {
+		if( image.type === 'new') {
+			formData.append('images', image.file)
+		}
+	})
+
+  const response = await ApiClient.patch(`/api/product/${id}`, formData);
   return response.data.data
 }
 

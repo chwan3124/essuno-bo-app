@@ -48,6 +48,8 @@ const useProductDetail = (productId?: string) => {
         throw new Error('상품 ID가 없습니다.')
       }
 
+      console.log(request)
+
       updateProduct(Number(productId), request).then(() => {
         alert('정상적으로 수정되었습니다.');
         location.reload();

@@ -20,7 +20,7 @@ const ProductImageSection = ({
   // 기존 이미지와 신규 이미지의 미리보기 URL 구분
   const getImageUrl = (image: ProductImage) => {
     return image.type === 'existing'
-      ? image.url
+      ? `${import.meta.env.VITE_API_URL}/images/${image.url}`
       : image.previewUrl
   }
 

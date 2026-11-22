@@ -40,9 +40,11 @@ const useProductImage = (initialImages?: ProductImage[]) => {
         .slice(0, availableCount)
         .map(file => ({
           type: 'new',
-          file,
+          file: file,
           previewUrl: URL.createObjectURL(file),
         }))
+
+        console.log('업데이트할 이미지:', newImages)
 
       return [...prev, ...newImages]
     })
@@ -78,6 +80,7 @@ const useProductImage = (initialImages?: ProductImage[]) => {
         if (image.type === 'new') {
           URL.revokeObjectURL(image.previewUrl)
         }
+        console.log(images);
       })
     }
   }, [images])
