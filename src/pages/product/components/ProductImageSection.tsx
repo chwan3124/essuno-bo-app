@@ -1,4 +1,4 @@
-import type { ProductImage } from "../../../hooks/product/useProductImage";
+import type { ProductImage } from "../../../hooks/product/detail/useProductImage";
 
 interface Prop {
     images : ProductImage[];

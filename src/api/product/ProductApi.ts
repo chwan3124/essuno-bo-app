@@ -1,4 +1,4 @@
-import type { ProductImage } from "../../hooks/product/useProductImage";
+import type { ProductImage } from "../../hooks/product/detail/useProductImage";
 import ApiClient from "../../util/ApiClient"
 
 export interface ProductItem{
@@ -14,10 +14,23 @@ export interface ProductItem{
     createdAt: string,
 }
 
+export interface ProductListItem{
+    id: number;
+    name: string;
+    categoryId:  number;
+    parentCategoryId: number;
+    price: number,
+    stock: number,
+    status: string,
+    options: ProductOptionItem[],
+    imageUrl: string,
+    createdAt: string,
+}
+
 export interface ProductListView{
     totalCount: number;
     totalPage: number;
-    products: ProductItem[];
+    products: ProductListItem[];
 }
 
 export interface ProductOptionItem{

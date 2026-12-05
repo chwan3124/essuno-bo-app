@@ -4,7 +4,7 @@ import {
   getProduct,
   updateProduct,
   type ProductItem,
-} from '../../api/product/ProductApi'
+} from '../../../api/product/ProductApi'
 import { useEffect, useState } from 'react'
 import type { ProductForm } from './useProductForm'
 

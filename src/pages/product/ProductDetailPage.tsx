@@ -1,11 +1,11 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import MainLayout from '../../components/layout/MainLayout'
-import useProductImage, { type ProductImage } from '../../hooks/product/useProductImage'
+import useProductImage, { type ProductImage } from '../../hooks/product/detail/useProductImage'
 import ProductImageSection from './components/ProductImageSection'
 import ProductBasicInfoSection from './components/ProductBasicInfoSection'
 import ProductOptionSection from './components/ProductOptionSection'
-import useProductOption from '../../hooks/product/useProductOption'
-import useProductDetail from '../../hooks/product/useProductDetail'
+import useProductOption from '../../hooks/product/detail/useProductOption'
+import useProductDetail from '../../hooks/product/detail/useProductDetail'
 import { useEffect } from 'react'
 
 

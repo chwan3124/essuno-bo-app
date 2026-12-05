@@ -1,5 +1,5 @@
 import { useState } from "react"
-import type { ProductOptionItem } from "../../api/product/ProductApi"
+import type { ProductOptionItem } from "../../../api/product/ProductApi"
 
 const useProductOption = () => {
     const [isOptionModalOpen, setIsOptionModalOpen] = useState(false)
